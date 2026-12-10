@@ -32,3 +32,13 @@
   muted: rgb("#727072"),
   text: rgb("#2d2a2e"),
 )
+
+// `html.frame()` bakes colors into a static SVG at compile time, so it
+// can't read the site's CSS custom properties or its theme toggle. This
+// renders a diagram once per theme, `diagram` being `palette => content`,
+// and `.frame-dark` / `.frame-light` (tailwind.css) show the one that
+// fits.
+#let themed(diagram) = {
+  html.elem("div", attrs: (class: "frame-dark"))[#diagram(dark)]
+  html.elem("div", attrs: (class: "frame-light"))[#diagram(light)]
+}

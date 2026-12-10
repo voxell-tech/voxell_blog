@@ -1,53 +1,61 @@
 # Voxell Blog
 
-Source for the [blog.voxell.dev](blog.voxell.dev), built with [tola](https://github.com/tola-ssg/tola) SSG and [Tailwind CSS v4](https://tailwindcss.com).
+Source for [blog.voxell.dev](https://blog.voxell.dev), built with
+[Tola](https://github.com/tola-rs/tola-ssg) 0.8 (Typst to HTML) and
+[Tailwind CSS](https://tailwindcss.com) v4. The page shell, nav, footer,
+SEO tags, sitemap and RSS feed come from the shared site kit in
+`shared/` ([voxell_web_shared](https://github.com/voxell-tech/voxell_web_shared));
+this repo keeps the blog's own views and posts.
 
-## Prerequisites
+## Writing a post
 
-Install **tola** (the static site generator):
+Add `content/blogs/<slug>.typ`. It is published at `/blogs/<slug>/`, listed
+on the index, and added to `/feed.xml` once it has a `date`:
 
-```sh
-cargo install --locked tola
+```typ
+#import "@tola/source:0.0.0": tola-meta
+
+#tola-meta((
+  layout: "post",
+  title: "Hello Universe!",
+  author: "Nixon",
+  date: datetime(year: 2026, month: 4, day: 11),
+  tags: ("Meta",),
+  summary: "Who we are, what we build, and what to expect.",
+))
+
+= First section
+
+Text. `= ` and `== ` headings make the "On this page" list.
 ```
 
-Install **Tailwind CSS** (`package.json` is already set up):
-
-```sh
-npm install
-npm install -g @tailwindcss/cli
-```
+`updated: datetime(...)` marks an edit. A diagram built with
+`html.frame()` bakes its colours in, so wrap it in `themed` from
+`/components/palette.typ`, which renders one copy per theme.
 
 ## Development
 
-Start a local dev server with live reload at <http://127.0.0.1:5277>:
+Needs [Tola](https://github.com/tola-rs/tola-ssg) 0.8 and Tailwind:
 
 ```sh
-tola serve
+git submodule update --init
+npm install
+tola dev     # http://127.0.0.1:5278
+tola build   # the site, in public/
 ```
 
-## Building
+Pushing to `main` builds and deploys to GitHub Pages
+(`.github/workflows/deploy.yml`).
 
-Produce a production build in `public/`:
-
-```sh
-tola build --clean
-```
-
-## Deployment
-
-Pushing to `main` triggers the GitHub Actions workflow (`.github/workflows/deploy.yml`), which builds the site and deploys `public/` to GitHub Pages automatically.
-
-## Project structure
+## Layout
 
 ```
-content/          # Pages (Typst files, one per route)
-  index.typ       # Homepage
-  blogs/          # Blog posts
-templates/        # Base HTML shell and page wrapper
-components/       # Reusable UI components (ui.typ, layout.typ)
-utils/            # Helper utilities
-assets/
-  icons/          # SVG icons and favicon
-  styles/         # Tailwind CSS entry point
-  fonts/          # Web fonts
+site.typ            #build(project, views: (blog:, post:))
+project.typ         nav, social card, feed on
+tola.toml           site title and origin, assets, Tailwind hook
+content/            index.typ, 404.typ, blogs/*.typ
+components/         blog.typ (the index and post views), palette.typ
+assets/             styles/tailwind.css, js/blog.js, webfonts, images, favicon
+scripts/            og-image.typ (the social card; see the file to regenerate)
+shared/             the site kit (submodule)
 ```

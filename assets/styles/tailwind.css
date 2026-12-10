@@ -1,9 +1,340 @@
 @import 'tailwindcss';
 
-/* Shared theme, base styles, theme-toggle + social-icon CSS.
-   Override any token by redeclaring @theme below (after this import). */
+/* Shared theme, base styles, theme-toggle + social-icon CSS, then the
+   site kit's own styles (Monokai accents, code). */
 @source "../../shared";
 @import "../../shared/styles.css";
+@import "../../shared/site/site.css";
+
+/* Geist and Geist Mono (SIL OFL, assets/webfonts/LICENSE-OFL.txt),
+   served from /fonts. */
+@font-face {
+    font-family: "Geist";
+    src: url("/fonts/geist.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Geist Mono";
+    src: url("/fonts/geist-mono.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+@theme {
+    --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    /* Raised surfaces, a step up from the page. */
+    --color-raised: #211f22;
+    --color-line: rgb(255 255 255 / 0.08);
+    --color-line-strong: rgb(255 255 255 / 0.16);
+}
+
+[data-theme="light"] {
+    --color-bg: #f6f6f6;
+    --color-raised: #ffffff;
+    --color-line: rgb(0 0 0 / 0.08);
+    --color-line-strong: rgb(0 0 0 / 0.16);
+}
+
+body {
+    font-feature-settings: "ss01", "cv11";
+}
+
+/* The nav and footer from the shared kit, flat and a little quieter
+   (the same as voxell.dev). */
+body > nav {
+    @apply sticky top-0 z-40 bg-bg border-line;
+}
+body > nav .donate-button {
+    @apply rounded-lg border-0 px-3;
+    animation: none;
+    box-shadow: none;
+}
+body > nav .donate-button::after,
+body > nav .donate-heart {
+    animation: none;
+}
+body > nav .donate-button::after {
+    display: none;
+}
+body > footer {
+    @apply border-line mt-0;
+}
+body > nav > div,
+body > footer > div {
+    @apply sm:px-6;
+}
+body > nav a:has(> .brand) {
+    @apply flex opacity-100;
+}
+.brand {
+    @apply inline-flex items-center gap-2 font-semibold tracking-tight text-text;
+}
+.brand img {
+    @apply h-6 w-auto;
+}
+
+/* Headings and words shared by the index and the 404 page. */
+.section-label {
+    @apply font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent mb-3;
+}
+.page-title {
+    @apply text-4xl sm:text-6xl font-semibold tracking-[-0.04em] text-text mb-4;
+    text-wrap: balance;
+}
+.section-lede {
+    @apply text-muted text-base sm:text-lg max-w-xl leading-relaxed;
+    text-wrap: pretty;
+}
+.button {
+    @apply inline-flex items-center gap-2 h-11 px-5 rounded-lg border border-line-strong bg-transparent text-text text-[0.95rem] font-medium no-underline transition-colors;
+}
+.button:hover {
+    @apply bg-text/5 border-text/30 opacity-100;
+}
+.button-primary {
+    @apply bg-text text-bg border-text;
+}
+.button-primary:hover {
+    @apply bg-text/85 border-transparent;
+}
+.not-found {
+    @apply max-w-3xl mx-auto px-4 sm:px-6 py-24 text-center;
+}
+.not-found .section-lede {
+    @apply mx-auto mb-8;
+}
+
+/* ---- The index (components/blog.typ's blog-view) ---- */
+.blog-index {
+    @apply max-w-3xl mx-auto px-4 sm:px-6 pt-14 sm:pt-20 pb-20;
+}
+.blog-hero {
+    @apply mb-12;
+}
+.search {
+    @apply w-full h-11 px-4 rounded-lg border border-line-strong bg-raised text-sm text-text placeholder:text-muted outline-none transition-colors;
+}
+.search:focus {
+    @apply border-accent/60;
+}
+.tag-filters {
+    @apply flex flex-wrap gap-2 mt-4;
+}
+.tag-filter {
+    @apply h-8 px-3 rounded-full border border-line-strong bg-transparent text-xs font-medium text-muted cursor-pointer transition-colors;
+}
+.tag-filter:hover {
+    @apply text-text border-text/30;
+}
+.tag-filter[aria-pressed="true"] {
+    @apply bg-text text-bg border-text;
+}
+.post-list {
+    @apply mt-8 flex flex-col;
+}
+.post-row {
+    @apply block py-7 border-t border-line no-underline;
+}
+.post-row:last-child {
+    @apply border-b;
+}
+.post-row:hover {
+    @apply opacity-100;
+}
+.post-date {
+    @apply block font-mono text-xs text-muted mb-2;
+}
+.post-row-title {
+    @apply text-2xl font-semibold tracking-[-0.02em] text-text transition-colors;
+    text-wrap: balance;
+}
+.post-row:hover .post-row-title {
+    @apply text-accent;
+}
+.post-row-arrow {
+    @apply inline-block text-muted transition-all;
+}
+.post-row:hover .post-row-arrow {
+    @apply text-accent translate-x-1;
+}
+.post-row-summary {
+    @apply mt-2 text-subtle leading-relaxed;
+}
+.post-tags {
+    @apply flex flex-wrap gap-2 mt-3;
+}
+.tag {
+    @apply font-mono text-xs text-muted;
+}
+.tag::before {
+    content: "#";
+    @apply text-muted/60;
+}
+
+/* ---- A post (components/blog.typ's post-view) ---- */
+.post-layout {
+    @apply max-w-5xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-24 xl:grid xl:grid-cols-[minmax(0,48rem)_14rem] xl:gap-14 xl:justify-center;
+}
+.post {
+    @apply min-w-0;
+}
+.back {
+    @apply inline-block mb-8 text-sm text-muted no-underline transition-colors;
+}
+.back:hover {
+    @apply text-accent opacity-100;
+}
+.post-header {
+    @apply mb-10 pb-8 border-b border-line;
+}
+.post-header .post-tags {
+    @apply mt-0 mb-4;
+}
+.post-title {
+    @apply text-4xl sm:text-5xl font-semibold tracking-[-0.035em] leading-[1.08] text-text mb-4;
+    text-wrap: balance;
+}
+.post-lede {
+    @apply text-lg sm:text-xl text-subtle leading-relaxed mb-5;
+    text-wrap: pretty;
+}
+.post-meta {
+    @apply flex flex-wrap items-center gap-x-2 font-mono text-xs text-muted;
+}
+.dot {
+    @apply text-line-strong;
+}
+
+/* The prose: Typst writes plain elements, styled here. */
+.post-body {
+    @apply text-[1.0625rem] leading-[1.75] text-text/90;
+}
+.post-body > * + * {
+    @apply mt-5;
+}
+.post-body strong {
+    @apply font-semibold text-text;
+}
+.post-body a:not(.anchor) {
+    @apply decoration-text/30 hover:decoration-accent;
+}
+.post-heading {
+    @apply font-semibold tracking-[-0.025em] text-text scroll-mt-24;
+}
+.post-h2 {
+    @apply text-3xl mt-14 mb-1;
+}
+.post-h3 {
+    @apply text-xl mt-10 mb-1;
+}
+.post-heading + * {
+    @apply mt-3;
+}
+.post-body .anchor {
+    @apply text-text no-underline;
+}
+.post-body .anchor:hover {
+    @apply opacity-100;
+}
+.post-body .anchor::after {
+    content: "#";
+    @apply ml-2 text-accent opacity-0 transition-opacity;
+}
+.post-body .anchor:hover::after {
+    @apply opacity-100;
+}
+.post-body blockquote {
+    @apply text-subtle;
+}
+.post-body hr {
+    @apply border-line;
+}
+.post-body img,
+.post-body iframe {
+    @apply rounded-lg max-w-full;
+}
+.post-body code {
+    @apply font-mono text-[0.9em];
+}
+.post-body pre {
+    @apply bg-raised p-4 rounded-lg text-sm leading-relaxed;
+}
+/* The kit wraps a code block in a bordered div. */
+.post-body div:has(> pre) {
+    @apply border-line;
+}
+
+/* Contents: folded above the text, beside it on wide screens. */
+.post-toc-aside {
+    @apply hidden xl:block;
+}
+.post-toc-aside .post-toc {
+    @apply sticky top-24;
+}
+.post-toc-inline {
+    @apply xl:hidden mb-8 rounded-lg border border-line bg-raised px-4 py-3;
+}
+.post-toc-inline summary {
+    @apply cursor-pointer text-sm font-medium text-text;
+}
+.post-toc-inline .post-toc {
+    @apply mt-3;
+}
+.post-toc-title {
+    @apply font-mono text-xs uppercase tracking-[0.14em] text-muted mb-3;
+}
+.post-toc-inline .post-toc-title {
+    @apply hidden;
+}
+.post-toc ol {
+    @apply list-none m-0 p-0 flex flex-col gap-2 text-sm;
+}
+.post-toc a {
+    @apply text-muted no-underline transition-colors;
+}
+.post-toc a:hover,
+.post-toc a[aria-current="true"] {
+    @apply text-accent opacity-100;
+}
+.post-toc .toc-l2 {
+    @apply pl-3;
+}
+
+.post-footer {
+    @apply mt-16 pt-8 border-t border-line;
+}
+.post-edit {
+    @apply flex flex-wrap gap-x-2 text-sm text-muted;
+}
+.post-edit a {
+    @apply text-muted;
+}
+.post-edit a:hover {
+    @apply text-accent opacity-100;
+}
+.post-nexts {
+    @apply grid gap-4 sm:grid-cols-2 mt-8;
+}
+.post-next {
+    @apply flex flex-col gap-1 p-5 rounded-xl border border-line bg-raised no-underline transition-colors;
+}
+.post-next:hover {
+    @apply border-line-strong opacity-100;
+}
+.post-next:last-child:nth-child(1) {
+    @apply sm:col-start-2;
+}
+.post-next-label {
+    @apply font-mono text-xs uppercase tracking-[0.14em] text-muted;
+}
+.post-next-title {
+    @apply font-semibold text-text;
+}
+.post-next:hover .post-next-title {
+    @apply text-accent;
+}
 
 /* Theme-aware rendered `html.frame()` diagrams: colors are baked into the
    SVG at compile time, so we render one copy per theme and toggle visibility
@@ -18,7 +349,9 @@
    diagram's authored layout - it overflows on narrow viewports otherwise.
    The `viewBox` is still correct, so scaling to 100% width keeps the aspect
    ratio and lets the diagram shrink to fit the device. */
-.typst-frame {
+.typst-frame,
+.frame-dark > svg,
+.frame-light > svg {
     display: block;
     width: 100% !important;
     height: auto !important;

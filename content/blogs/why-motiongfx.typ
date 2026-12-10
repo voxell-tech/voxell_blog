@@ -1,22 +1,14 @@
-#import "/templates/post.typ": post
-#import "/monokai_pro.typ": *
+#import "@tola/source:0.0.0": tola-meta
+#import "/components/palette.typ": *
 
-// `html.frame()` bakes colors into a static SVG at compile time, so it can't
-// read the site's CSS custom properties / `data-theme` toggle. We render one
-// copy of each diagram per theme (palettes from monokai_pro.typ) and let
-// `.frame-dark` / `.frame-light` (see tailwind.css) decide which is visible.
-#let themed(diagram) = {
-  html.elem("div", attrs: (class: "frame-dark"))[#diagram(dark)]
-  html.elem("div", attrs: (class: "frame-light"))[#diagram(light)]
-}
-
-#show: post.with(
+#tola-meta((
+  layout: "post",
   title: "Why I created MotionGfx?",
   author: "Nixon",
   date: datetime(year: 2026, month: 7, day: 10),
   tags: ("MotionGfx", "Motion Graphics"),
   summary: "A tour of the motion graphics tooling landscape.",
-)
+))
 
 = Prelude
 
@@ -50,7 +42,7 @@ The keyframe problem goes like this. Say you created an animation sequence and y
 #linebreak()
 #{
   let diagram(c) = {
-    set text(font: "0xProto Nerd Font Mono")
+    set text(font: "DejaVu Sans Mono")
     let track-x0 = 6em
     let track-w = 24em
     let row-h = 2.6em
@@ -153,7 +145,7 @@ Commands treat animation in a different way. Instead of specifying each and ever
 #linebreak()
 #{
   let diagram(c) = {
-    set text(font: "0xProto Nerd Font Mono")
+    set text(font: "DejaVu Sans Mono")
     let steps = ("move", "rotate", "wait", "scale", "move", "fade")
     let step-w = 5.2em
     let gap = 1.4em
@@ -222,7 +214,7 @@ This way, editing the animation can be as simple as adding a new action anywhere
 
 #{
   let diagram(c) = {
-    set text(font: "0xProto Nerd Font Mono")
+    set text(font: "DejaVu Sans Mono")
     let step-w = 5.2em
     let gap = 1.8em
     let box-h = 1.9em

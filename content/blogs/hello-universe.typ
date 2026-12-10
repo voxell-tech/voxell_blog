@@ -1,12 +1,13 @@
-#import "/templates/post.typ": post
+#import "@tola/source:0.0.0": tola-meta
 
-#show: post.with(
+#tola-meta((
+  layout: "post",
   title: "Hello Universe!",
   author: "Nixon",
   date: datetime(year: 2026, month: 4, day: 11),
   tags: ("Meta",),
   summary: "Who we are, what we build, and what to expect.",
-)
+))
 
 = What is Voxell?
 
@@ -32,12 +33,8 @@ Our first few initiatives include the creation of #link("https://github.com/voxe
 
 Voxell also houses a few other more mature projects:
 
-- #link("https://github.com/voxell-tech/motiongfx")[Motiongfx]: A backend-agnostic motion graphics framework.
+- #link("https://github.com/voxell-tech/motiongfx")[MotionGfx]: A backend-agnostic motion graphics framework.
 - #link("https://github.com/voxell-tech/velyst")[Velyst]: An interactive Typst content creator.
-
-Under the hood, these are supported by a set of foundational libraries we maintain.
-Things like #link("https://github.com/voxell-tech/sparse_map")[`sparse_map`], #link("https://github.com/voxell-tech/rectree")[`rectree`], #link("https://github.com/voxell-tech/field_path")[`field_path`], and #link("https://github.com/voxell-tech/typeslot")[`typeslot`].
-Small pieces, but they matter.
 
 = What to expect here?
 
