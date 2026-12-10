@@ -13,7 +13,7 @@ if (list) {
     const q = input.value.trim().toLowerCase();
     let shown = 0;
     for (const row of rows) {
-      const tags = row.dataset.tags.split(" ");
+      const tags = row.dataset.tags.split("|");
       const match =
         (!q || row.dataset.title.includes(q) || row.dataset.tags.includes(q)) &&
         (!tag || tags.includes(tag));

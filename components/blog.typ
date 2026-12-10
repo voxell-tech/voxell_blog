@@ -39,7 +39,8 @@
     class: "post-row",
     href: p.route,
     "data-title": lower(m.title),
-    "data-tags": lower(m.tags.join(" ")),
+    // Not a space: a tag can have one in it.
+    "data-tags": lower(m.tags.join("|", default: "")),
   ))[
     #html.elem("time", attrs: (class: "post-date", datetime: m.date.display()))[
       #show-date(m.date)
